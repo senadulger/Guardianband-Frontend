@@ -1096,11 +1096,12 @@ export class ApiService {
       }
 
       const path: string = `${cacheDir}/${fileName}`;
-      const file = fileIo.openSync(path, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
+      const file: fileIo.File = await fileIo.open(path,
+        fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
       try {
-        fileIo.writeSync(file.fd, response.result as ArrayBuffer);
+        await fileIo.write(file.fd, response.result as ArrayBuffer);
       } finally {
-        fileIo.closeSync(file);
+        await fileIo.close(file);
       }
       return path;
     } catch (err) {
